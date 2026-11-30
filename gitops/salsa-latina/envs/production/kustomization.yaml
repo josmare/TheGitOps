@@ -14,8 +14,10 @@ patches:
       kind: Ingress
       name: salsa-latina-ingress
     path: patches-ingress.yaml
+# Backend off: shared-postgres is hibernated and the frontend never calls the
+# backend (checked v1.2.29 source). Frontend stays at the base's replicas: 1.
 replicas:
-  - count: 0
+  - count: 1
     name: salsa-latina-app
   - count: 0
     name: salsa-latina-backend-app

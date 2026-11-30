@@ -4,3 +4,16 @@
 - op: replace
   path: /spec/tls/0/hosts/0
   value: salsa-latina.fi
+# Backend is off (replicas 0, DB hibernated) and the frontend never calls it,
+# so prod serves only the frontend. Drops /api, /admin, /static, /media.
+# To bring the backend back: delete this op and set its replicas to 1.
+- op: replace
+  path: /spec/rules/0/http/paths
+  value:
+    - path: /
+      pathType: Prefix
+      backend:
+        service:
+          name: salsa-latina-svc
+          port:
+            number: 80
