@@ -14,3 +14,8 @@ patches:
       kind: Ingress
       name: salsa-latina-ingress
     path: patches-ingress.yaml
+replicas:
+  - count: 0
+    name: salsa-latina-app
+  - count: 0
+    name: salsa-latina-backend-app
